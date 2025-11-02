@@ -1,0 +1,39 @@
+digraph DebateDAG {
+  // Graph settings
+  rankdir=TB;
+  node [shape=box, style=rounded, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10];
+  
+  // Nodes
+  UserInput [label="User Input\n(Input Topic)", shape=ellipse, color=blue, style=filled, fillcolor=lightblue];
+  
+  subgraph cluster_debate {
+    label = "Debate Flow";
+    style=filled;
+    color=lightgrey;
+    
+    Scientist [label="Scientist\nAgent", shape=box, color=green, style=filled, fillcolor=lightgreen];
+    Philosopher [label="Philosopher\nAgent", shape=box, color=orange, style=filled, fillcolor=lightyellow];
+    Memory [label="Memory\n(State Management)", shape=cylinder, color=purple, style=filled, fillcolor=thistle];
+    Judge [label="Judge\n(Scoring & Verdict)", shape=diamond, color=red, style=filled, fillcolor=lightpink];
+    
+    // Edges with labels
+    UserInput -> Scientist [label="1. Initialize\nDebate"];
+    
+    // Debate Rounds
+    Scientist -> Memory [label="2. Add Argument"];
+    Memory -> Philosopher [label="3. Get Context"];
+    Philosopher -> Memory [label="4. Add Counter-Argument"];
+    
+    // Judge after all rounds
+    Memory -> Judge [label="5. Evaluate\nDebate"];
+  }
+  
+  // Output
+  Judge -> Verdict [label="6. Display\nResults"];
+  Verdict [label="Final Verdict", shape=note, color=darkgreen, style=filled, fillcolor=palegreen];
+  
+  // Styling
+  {rank=same; Scientist; Philosopher}
+  {rank=same; UserInput; Verdict}
+}
